@@ -1,0 +1,35 @@
+{
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "passphrase": "Test SDF Network ; September 2015",
+  "deployedAt": "2026-12-21T18:28:13.030Z",
+  "token": {
+    "code": "TUSDC",
+    "issuer": "GBFIZZB3NHTVWZMCH7KYV5JJAJEA4HH4NGQRYWUA4UFNWURQ6GFG7BSZ",
+    "contract": "CBQC5JUPNFSL5A5F5GNIMWNW5DL3CKFNKNT7YYT742VXNS733F6HHK6F"
+  },
+  "faucet": "CCTQKDWRW67ZRT45OVEAUQNGYFUBN5W5QSKH3NIIEOREDFX36TWRQPLM",
+  "latefee": "CALFGUG2HOA64QDB5SEIMJX552TSJID7VUW7UVDH3ISKB4Y2TQLYFAEZ",
+  "wasmHash": {
+    "latefee": "ef4b6ffbd330cc2f82faf21b82882de7cfd75b49d8e9bfc1607fc22581e1ca87",
+    "faucet": "64f25c1556e723ead3773602626c1d7367e4e5b0bf95bfc80863db38b0ee90ea"
+  },
+  "admin": "GBAICHPDT7CDHPL6ROLCZ52DUSYTVXZ6INSGM55GCJZOVEDBVWZBASML",
+  "attestors": [
+    "GCVLPOP5XEXEHAI3O5D23GYRLAFEDLFE77IQWDPRO3YZSWDTWJOV5RLZ",
+    "GAZIWBTVHPHKUMC6OROITOOQ6QIEEI4OYI4DBV2574TUF6OV53DQI44O",
+    "GCSZR564POOK6COHAKOI45GTIRJM5GOQODFZT3LL5YVHYM7JU7T65VXS"
+  ],
+  "oracle": {
+    "quorum": 2,
+    "toleranceSecs": 300,
+    "oracleTimeoutSecs": 172800
+  },
+  "txs": {
+    "seedMint": "604a596f3ea1a684d2f7a62b0a082d34369abb016fd2a2998a7bb0bf8e8a186e",
+    "faucetCreate": "76e661ef2303a1feda1e991dc87349eaaf2b741d7572a4c609e2bfc20bf4cdff",
+    "faucetAdmin": "7513597f05d50971f437288ef4b4f112f85e3d8f5b46361fefa882d47fddf088",
+    "latefeeCreate": "1c0194ac41351f635f35b47d2d794a5a08e70a07b3083fe8acf661a428034ff2",
+    "poolDeposit": "5ec00d371f2d39749840df700fa449dcc90c04a75aa2bd9506c2e031fab100f0"
+  }
+}
