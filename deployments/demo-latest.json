@@ -1,0 +1,100 @@
+{
+  "run": "demo-2026-12-21T18-14-47-345Z",
+  "steps": [
+    {
+      "what": "traveler adds a trustline to the test dollar",
+      "tx": "75029595d44ab42892a8184fee8b9de89ef9e2f1d19d53232fca0c23d8d748d8",
+      "url": "https://stellar.expert/explorer/testnet/tx/75029595d44ab42892a8184fee8b9de89ef9e2f1d19d53232fca0c23d8d748d8"
+    },
+    {
+      "what": "traveler claims $100 from the faucet",
+      "tx": "800f20bf908c721d922540885594820ebe5c9804e6975bd5c17ea1c90aa60c46",
+      "url": "https://stellar.expert/explorer/testnet/tx/800f20bf908c721d922540885594820ebe5c9804e6975bd5c17ea1c90aa60c46"
+    },
+    {
+      "what": "operator lists DEMO1 ($1 cover, $0.50 a minute after 1 minute, $10 cap)",
+      "tx": "7cad56c92dd7ef970950d1db7461c18db38365a982c89812956b2b63ccda1414",
+      "url": "https://stellar.expert/explorer/testnet/tx/7cad56c92dd7ef970950d1db7461c18db38365a982c89812956b2b63ccda1414"
+    },
+    {
+      "what": "operator lists DEMO2 (same terms)",
+      "tx": "b05e9a2f200498aea9b34274291bc9a8455fcae3983463d3a94bad4d33cdda09",
+      "url": "https://stellar.expert/explorer/testnet/tx/b05e9a2f200498aea9b34274291bc9a8455fcae3983463d3a94bad4d33cdda09"
+    },
+    {
+      "what": "traveler buys policy #1 on DEMO1",
+      "tx": "a55cccedaef8680164823fd5fde088c435e66426ca8de65bd0d6895a97738f7e",
+      "url": "https://stellar.expert/explorer/testnet/tx/a55cccedaef8680164823fd5fde088c435e66426ca8de65bd0d6895a97738f7e"
+    },
+    {
+      "what": "traveler buys policy #2 on DEMO2",
+      "tx": "46611526ecccef866aea095a42671644b70e381c02fe7151a13938da464b45f5",
+      "url": "https://stellar.expert/explorer/testnet/tx/46611526ecccef866aea095a42671644b70e381c02fe7151a13938da464b45f5"
+    },
+    {
+      "what": "attest",
+      "flight": "DEMO2",
+      "source": "simulated-faulty-3",
+      "tx": "c4fc922eb5120bf5ae630dbd32f8dcaa484e6d2c2ab8a8af5a9b153c01354731",
+      "url": "https://stellar.expert/explorer/testnet/tx/c4fc922eb5120bf5ae630dbd32f8dcaa484e6d2c2ab8a8af5a9b153c01354731"
+    },
+    {
+      "what": "attest",
+      "flight": "DEMO2",
+      "source": "simulated-1",
+      "tx": "30a8d2b3c50321f72b2a915dcbd90c829b2d26164911ce46148ef21034c7f96e",
+      "url": "https://stellar.expert/explorer/testnet/tx/30a8d2b3c50321f72b2a915dcbd90c829b2d26164911ce46148ef21034c7f96e"
+    },
+    {
+      "what": "settle",
+      "flight": "DEMO2",
+      "tx": "95f01f64ddf6038f809c8ba88acfa4d3b5d4456c4246be6a7d393f354765997d",
+      "url": "https://stellar.expert/explorer/testnet/tx/95f01f64ddf6038f809c8ba88acfa4d3b5d4456c4246be6a7d393f354765997d"
+    },
+    {
+      "what": "attest",
+      "flight": "DEMO1",
+      "source": "simulated-faulty-3",
+      "tx": "b1dcbbdc8f89779e28768d34df60352c3ea9e6f437d77274e26212acfb1c0ab3",
+      "url": "https://stellar.expert/explorer/testnet/tx/b1dcbbdc8f89779e28768d34df60352c3ea9e6f437d77274e26212acfb1c0ab3"
+    },
+    {
+      "what": "attest",
+      "flight": "DEMO1",
+      "source": "simulated-1",
+      "tx": "4c319b594942e9b691da01bd850e78a0a5ae5b3a50344fc0ab067129e36162bd",
+      "url": "https://stellar.expert/explorer/testnet/tx/4c319b594942e9b691da01bd850e78a0a5ae5b3a50344fc0ab067129e36162bd"
+    },
+    {
+      "what": "attest",
+      "flight": "DEMO1",
+      "source": "simulated-2",
+      "tx": "151abf8a9f7c43348d56ba0bcce4764bd3fce4a2ac101daa760faf9ee9f4efb5",
+      "url": "https://stellar.expert/explorer/testnet/tx/151abf8a9f7c43348d56ba0bcce4764bd3fce4a2ac101daa760faf9ee9f4efb5"
+    },
+    {
+      "what": "settle",
+      "flight": "DEMO1",
+      "tx": "667dc92f3ebfb3b55001b3fd5dbc55c44115883a1c2704fe309abc4b87716ca1",
+      "url": "https://stellar.expert/explorer/testnet/tx/667dc92f3ebfb3b55001b3fd5dbc55c44115883a1c2704fe309abc4b87716ca1"
+    }
+  ],
+  "latefee": "CCRDEYKUV6LRETSBDFKJRYUNTEQFWYEBDGRSUJEMDXJS5C5YRBSGWN4L",
+  "faucet": "CDBUZZUCBQCKFSXEEM4MSCU2LN2WB2G3SM5TVAKTO6TKDHWJNTAY7DKB",
+  "token": "CDSGVZOEKIMEZVIQZY4BJJ5HMEXO2DYDIN2OOLQJ5VRNICWY2SVPW6LG",
+  "deployTxs": {
+    "seedMint": "9fc1efe7931b3c18643f42f606c3ab19bbf7aad2a1f40594fb4cd8f6f3f2a851",
+    "faucetCreate": "fcdf106317b3190c23f86e55b8a080296b779ac1d51038242b45d0d73f281064",
+    "faucetAdmin": "9c28822bea56bc0d17c39cc0e5bd8e18f5a964609f2f29e53987a6b98884acd2",
+    "latefeeCreate": "7f321a4216a50586bcce8e5c51d464f6a012dee204fd7da8c891da32ac32c80d",
+    "poolDeposit": "2cb5bde24c14a9b252fc406dc3e63d20095eadcf9685cb8ea775e36b26910fc4"
+  },
+  "result": {
+    "demo1MinutesLate": 5,
+    "demo1Paid": "20000000",
+    "demo2Paid": "100000000",
+    "travelerBefore": "980000000",
+    "travelerAfter": "1100000000"
+  },
+  "finishedAt": "2026-12-21T18:25:13.976Z"
+}
