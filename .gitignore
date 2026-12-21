@@ -1,0 +1,10 @@
+target/
+node_modules/
+dist/
+.keys/
+.env
+*.log
+.stellar/
+web/dist/
+web/node_modules/
+test_snapshots/

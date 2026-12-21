@@ -1,0 +1,24 @@
+name: End-to-end demo
+# Runs `npm run demo` against testnet with fresh keys and commits the proof
+# (every transaction hash) to deployments/demo-latest.json.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: demo
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Run the demo
+        run: npm run demo
+      - name: Commit proof
+        run: |
+          git config user.name "latefee-bot"
+          git config user.email "latefee-bot@users.noreply.github.com"
+          git add deployments/demo-latest.json
+          git commit -m "Record end-to-end demo run" || echo "nothing to commit"
+          git pull --rebase origin main && git push

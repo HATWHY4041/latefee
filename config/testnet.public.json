@@ -1,0 +1,9 @@
+{
+  "note": "Public keys of the operator and the three attestors of the hosted testnet instance. Their secret keys live only where the keeper runs.",
+  "admin": "GBAICHPDT7CDHPL6ROLCZ52DUSYTVXZ6INSGM55GCJZOVEDBVWZBASML",
+  "attestors": [
+    "GCVLPOP5XEXEHAI3O5D23GYRLAFEDLFE77IQWDPRO3YZSWDTWJOV5RLZ",
+    "GAZIWBTVHPHKUMC6OROITOOQ6QIEEI4OYI4DBV2574TUF6OV53DQI44O",
+    "GCSZR564POOK6COHAKOI45GTIRJM5GOQODFZT3LL5YVHYM7JU7T65VXS"
+  ]
+}

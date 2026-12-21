@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LateFee · flight delay cover that pays by the minute</title>
+    <meta name="description" content="Your flight is late. You get paid by the minute. Settled on Stellar, no claim forms." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏱</text></svg>" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="logo">⏱</span>
+        <div>
+          <h1>LateFee</h1>
+          <p class="tag">Your flight is late. You get paid by the minute.</p>
+        </div>
+      </div>
+      <div class="wallet">
+        <span id="net" class="pill">testnet</span>
+        <span id="balance" class="pill hidden"></span>
+        <button id="faucet" class="ghost hidden">Get $100 test dollars</button>
+        <button id="connect">Connect wallet</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="meter-card">
+        <div class="meter-label">Featured flight</div>
+        <div id="featured" class="featured">Loading flights…</div>
+      </div>
+      <div class="how">
+        <h2>How it works</h2>
+        <ol>
+          <li><b>Buy cover</b> before departure. The price is fixed, the pool already holds your maximum payout.</li>
+          <li><b>Every minute counts.</b> After a short grace period, each late minute adds to your payout, up to a cap. A cancellation pays the cap.</li>
+          <li><b>Three attestors</b> report the landing time from different feeds. Money moves only when two agree.</li>
+          <li><b>No claim forms.</b> Once the flight is final, the payout lands in your wallet. If the attestors never agree, you get your premium back.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Departures board</h2>
+        <span id="updated" class="muted"></span>
+      </div>
+      <div id="board" class="board"></div>
+    </section>
+
+    <section class="two">
+      <div class="card">
+        <h2>My cover</h2>
+        <div id="mine" class="muted">Connect a wallet to see your policies.</div>
+      </div>
+      <div class="card">
+        <h2>Underwriting pool</h2>
+        <div id="pool"></div>
+        <div class="lp">
+          <input id="lpAmount" type="number" min="1" step="1" placeholder="Amount in $" />
+          <button id="deposit">Deposit</button>
+          <button id="withdraw" class="ghost">Withdraw all free</button>
+        </div>
+        <p class="muted small">Underwriters earn every premium. Money reserved for live policies can't be withdrawn.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        Built for Stellar Hacks: Full Orbit. Testnet only, test dollars only. Demo flights use simulated flight data.
+        <a id="contractLink" target="_blank" rel="noreferrer">Contract on Stellar Expert</a>
+      </p>
+    </footer>
+    <div id="toast" class="toast hidden"></div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

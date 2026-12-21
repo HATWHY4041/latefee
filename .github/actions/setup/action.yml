@@ -1,0 +1,38 @@
+name: Set up LateFee toolchain
+description: Rust + wasm target + stellar-cli (cached) + Node deps, then build the contracts.
+runs:
+  using: composite
+  steps:
+    - name: System libraries for stellar-cli
+      shell: bash
+      run: sudo apt-get update -q && sudo apt-get install -y -q libdbus-1-dev libudev-dev pkg-config
+    - name: Rust target
+      shell: bash
+      run: rustup target add wasm32v1-none
+    - name: Cache stellar-cli
+      id: cli-cache
+      uses: actions/cache@v4
+      with:
+        path: ~/.cargo/bin/stellar
+        key: stellar-cli-30.1.0-${{ runner.os }}
+    - name: Install stellar-cli
+      if: steps.cli-cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: cargo install --locked stellar-cli --version 30.1.0
+    - name: Cache cargo build
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.cargo/registry
+          target
+        key: cargo-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+        cache: npm
+    - name: Node deps
+      shell: bash
+      run: npm ci
+    - name: Build contracts
+      shell: bash
+      run: stellar contract build

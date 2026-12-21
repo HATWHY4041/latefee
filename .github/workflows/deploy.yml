@@ -1,0 +1,22 @@
+name: Deploy to testnet
+# Deploys the long-running instance and commits deployments/testnet.json.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: testnet
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Deploy
+        run: npm run deploy
+      - name: Commit deployment record
+        run: |
+          git config user.name "latefee-bot"
+          git config user.email "latefee-bot@users.noreply.github.com"
+          git add deployments/testnet.json
+          git commit -m "Deploy LateFee to testnet" || echo "nothing to commit"
+          git pull --rebase origin main && git push

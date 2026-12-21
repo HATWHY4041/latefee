@@ -1,0 +1,26 @@
+{
+  "name": "latefee",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Flight delay cover that pays by the minute, on Stellar.",
+  "license": "MIT",
+  "workspaces": ["web"],
+  "scripts": {
+    "build:contracts": "stellar contract build",
+    "test:contracts": "cargo test",
+    "test:js": "node --test lib/*.test.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "demo": "node scripts/demo.mjs",
+    "keeper": "node scripts/keeper.mjs",
+    "status": "node scripts/status.mjs",
+    "web": "npm --workspace web run dev",
+    "build:web": "npm --workspace web run build"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
