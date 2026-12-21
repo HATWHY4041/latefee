@@ -334,6 +334,19 @@ $("burner").addEventListener("click", async () => {
   await refresh();
 });
 
+// Bring back a test wallet made earlier in this browser.
+{
+  const saved = localStorage.getItem("latefee-test-wallet");
+  if (saved) {
+    try {
+      state.burner = Keypair.fromSecret(saved);
+      state.me = state.burner.publicKey();
+    } catch {
+      localStorage.removeItem("latefee-test-wallet");
+    }
+  }
+}
+
 $("faucet").addEventListener("click", async () => {
   if (!ASSET) return;
   // A classic account needs a trustline before it can hold the test dollar.
