@@ -63,7 +63,7 @@ const signer = {
 
 async function act(label, fn) {
   try {
-    toast(`${label}… confirm in your wallet`, 60000);
+    toast(state.burner ? `${label}…` : `${label}… confirm in your wallet`, 60000);
     const r = await fn();
     toast(`${label}: done. ${r?.hash ? txLink(r.hash) : ""}`);
     await refresh();
@@ -109,6 +109,20 @@ function reportChips(f) {
 }
 
 // ---------- render ----------
+function flightStatus(f, t) {
+  const p = phase(f, t);
+  if (p === "sale") return { cls: "sale", text: `On sale · closes in ${dur(f.terms.salesClose - t)}` };
+  if (p === "air") return { cls: "air", text: `In the air · due in ${dur(f.terms.scheduledArrival - t)}` };
+  if (p === "late") return { cls: "air", text: `Overdue ${dur(t - f.terms.scheduledArrival)} · meter at ${fmtUsd(liveOwed(f, t))}` };
+  if (p === "landed") {
+    const late = minutesLate(f.terms.scheduledArrival, f.status.at);
+    return { cls: "final", text: `Landed ${late} min late · paid ${fmtUsd(payoutFor(f.terms, late))} each` };
+  }
+  if (p === "cancelled") return { cls: "final", text: `Cancelled · paid ${fmtUsd(f.terms.cap)} each` };
+  return { cls: "void", text: "Attestors never agreed · premiums refunded" };
+}
+
+let boardKey = "";
 function renderBoard() {
   const t = nowSecs();
   const board = $("board");
@@ -121,46 +135,48 @@ function renderBoard() {
     board.innerHTML = `<div class="empty">No flights listed yet.</div>`;
     return;
   }
-  board.innerHTML = flights
-    .map((f) => {
-      const r = routeFor(f.id);
-      const p = phase(f, t);
-      let status = "";
-      let cls = "";
-      if (p === "sale") {
-        status = `On sale · closes in ${dur(f.terms.salesClose - t)}`;
-        cls = "sale";
-      } else if (p === "air") {
-        status = `In the air · due in ${dur(f.terms.scheduledArrival - t)}`;
-        cls = "air";
-      } else if (p === "late") {
-        status = `Overdue ${dur(t - f.terms.scheduledArrival)} · meter at ${fmtUsd(liveOwed(f, t))}`;
-        cls = "air";
-      } else if (p === "landed") {
-        const late = minutesLate(f.terms.scheduledArrival, f.status.at);
-        status = `Landed ${late} min late · paid ${fmtUsd(payoutFor(f.terms, late))} each`;
-        cls = "final";
-      } else if (p === "cancelled") {
-        status = `Cancelled · paid ${fmtUsd(f.terms.cap)} each`;
-        cls = "final";
-      } else {
-        status = "Attestors never agreed · premiums refunded";
-        cls = "void";
-      }
-      const canBuy = p === "sale" && state.me;
-      return `<div class="flight">
+  // Rebuild rows only when something other than the clock changed, so buttons
+  // are not replaced under the pointer every second.
+  const key = JSON.stringify([
+    state.me,
+    state.busy,
+    flights.map((f) => [f.id, f.status, f.policies, phase(f, t)]),
+    Object.entries(state.reports).map(([k, v]) => [k, Object.keys(v).length]),
+  ]);
+  if (key !== boardKey) {
+    boardKey = key;
+    board.innerHTML = flights
+      .map((f) => {
+        const r = routeFor(f.id);
+        const p = phase(f, t);
+        const st = flightStatus(f, t);
+        const canBuy = p === "sale" && state.me && !state.busy;
+        return `<div class="flight">
         <div class="code">${f.id}</div>
         <div><div class="route">${r.label}</div><div class="meta">arrives ${day(f.terms.scheduledArrival)} ${time(f.terms.scheduledArrival)}</div></div>
         <div class="meta">${termsLine(f.terms)}<br>${f.policies} policies sold</div>
-        <div><div class="status ${cls}">${status}</div>${reportChips(f)}</div>
-        <div>${p === "sale" ? `<button class="buy" data-buy="${f.id}" ${canBuy ? "" : "disabled title='Connect a wallet first'"}>Buy ${fmtUsd(f.terms.premium)}</button>` : ""}</div>
+        <div><div class="status ${st.cls}" data-status="${f.id}">${st.text}</div>${reportChips(f)}</div>
+        <div>${p === "sale" ? `<button class="buy" data-buy="${f.id}" ${canBuy ? "" : "disabled title='Get a wallet first'"}>Buy ${fmtUsd(f.terms.premium)}</button>` : ""}</div>
       </div>`;
-    })
-    .join("");
-  board.querySelectorAll("[data-buy]").forEach((b) =>
-    b.addEventListener("click", () => act(`Buying cover on ${b.dataset.buy}`, () => lf.buy(signer, b.dataset.buy)))
-  );
+      })
+      .join("");
+  } else {
+    for (const f of flights) {
+      const el = board.querySelector(`[data-status="${f.id}"]`);
+      if (el) el.textContent = flightStatus(f, t).text;
+    }
+  }
 }
+
+$("board").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-buy]");
+  if (!b || b.disabled) return;
+  state.busy = true;
+  renderBoard();
+  await act(`Buying cover on ${b.dataset.buy}`, () => lf.buy(signer, b.dataset.buy));
+  state.busy = false;
+  renderBoard();
+});
 
 function renderFeatured() {
   const t = nowSecs();
