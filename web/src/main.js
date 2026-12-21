@@ -323,5 +323,24 @@ setInterval(() => {
 setInterval(refresh, 15000);
 refresh();
 
+// On the hosted site, nudge the keeper so attestors report and payouts go out
+// while people are watching. Anyone may trigger it; it can only do what the
+// attestors' sources say.
+async function pingKeeper() {
+  try {
+    const r = await fetch("/api/keeper", { cache: "no-store" });
+    if (r.ok) {
+      const body = await r.json();
+      if (body.actions || body.listed) refresh();
+    }
+  } catch {
+    /* local dev without the API: ignore */
+  }
+}
+if (!location.hostname.match(/^(localhost|127\.)/)) {
+  pingKeeper();
+  setInterval(pingKeeper, 60_000);
+}
+
 // Expose for debugging in the console.
 window.latefee = { chain, lf, state, fromUnits, pickConsensus };
