@@ -1,0 +1,13 @@
+name: Keeper ping
+# Wakes the hosted keeper (https://latefee-flame.vercel.app/api/keeper) so the
+# attestors report and payouts go out even when nobody has the site open.
+# No secrets here: the keeper keys live in the hosting environment.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS --max-time 60 https://latefee-flame.vercel.app/api/keeper

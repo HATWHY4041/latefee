@@ -10,7 +10,7 @@ claim. If the attestors never agree, everyone gets their premium back.
 
 Built for **Stellar Hacks: Full Orbit** (December 2026).
 
-- **Live app (testnet):** _added after deployment_
+- **Live app (testnet):** https://latefee-flame.vercel.app (press **Try with a test wallet**, no install needed)
 - **Contracts on testnet:** see [`deployments/testnet.json`](deployments/testnet.json)
 - **End-to-end proof run:** see [`deployments/demo-latest.json`](deployments/demo-latest.json) (every transaction hash, produced by `npm run demo` in GitHub Actions)
 
@@ -99,7 +99,8 @@ Every state change emits an event (`flight_listed`, `cover_bought`, `attested`,
 | Shared JS client and encoding | [`lib/`](lib) |
 | Attestor data sources | [`lib/sources.mjs`](lib/sources.mjs): `simulated` (deterministic demo data), `simulated-faulty` (always says "on time"), `opensky` (ADS-B arrivals) and `aviationstack` (airline data) |
 | Keeper (attest, settle, void, list demo flights) | [`lib/keeper.mjs`](lib/keeper.mjs), run by `npm run keeper` or the hosted `/api/keeper` |
-| Web app | [`web/`](web): departures board with a live meter, buy cover, faucet, pool deposits |
+| Web app | [`web/`](web): departures board with a live meter, buy cover, faucet, pool deposits. Works with Freighter, or with a throwaway test wallet kept in the browser |
+| Hosted keeper | [`api/keeper.mjs`](api/keeper.mjs) on Vercel, woken every 15 minutes by [`.github/workflows/keeper.yml`](.github/workflows/keeper.yml) and while the site is open |
 
 ## Honest status
 

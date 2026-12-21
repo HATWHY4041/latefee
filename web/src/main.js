@@ -1,4 +1,4 @@
-import { Asset, TransactionBuilder } from "@stellar/stellar-sdk";
+import { Asset, Keypair, TransactionBuilder } from "@stellar/stellar-sdk";
 import * as freighter from "@stellar/freighter-api";
 import { Chain, TESTNET } from "../../lib/chain.mjs";
 import { FaucetClient, LateFeeClient, TokenClient } from "../../lib/latefee.mjs";
@@ -51,6 +51,10 @@ const signer = {
     return state.me;
   },
   async sign(tx) {
+    if (state.burner) {
+      tx.sign(state.burner);
+      return tx;
+    }
     const res = await freighter.signTransaction(tx.toXDR(), { networkPassphrase: net.passphrase, address: state.me });
     if (res.error) throw new Error(res.error.message || String(res.error));
     return TransactionBuilder.fromXDR(res.signedTxXdr, net.passphrase);
@@ -237,7 +241,10 @@ function renderMine() {
 }
 
 function renderWallet() {
-  $("connect").textContent = state.me ? `${state.me.slice(0, 4)}…${state.me.slice(-4)}` : "Connect wallet";
+  $("connect").textContent = state.me
+    ? `${state.burner ? "test wallet " : ""}${state.me.slice(0, 4)}…${state.me.slice(-4)}`
+    : "Connect wallet";
+  $("burner").classList.toggle("hidden", !!state.me);
   $("balance").classList.toggle("hidden", !state.me);
   $("balance").textContent = `${fmtUsd(state.balance)} test dollars`;
   $("faucet").classList.toggle("hidden", !state.me || !faucet);
@@ -286,6 +293,28 @@ $("connect").addEventListener("click", async () => {
   if (res.error) return toast(`Wallet: ${res.error.message || res.error}`);
   state.me = res.address;
   await chain.fund(state.me).catch(() => {});
+  await refresh();
+});
+
+// A throwaway testnet wallet kept in this browser, so anyone can try LateFee
+// without installing anything. Testnet only.
+$("burner").addEventListener("click", async () => {
+  let secret = localStorage.getItem("latefee-test-wallet");
+  if (!secret) {
+    secret = Keypair.random().secret();
+    localStorage.setItem("latefee-test-wallet", secret);
+  }
+  state.burner = Keypair.fromSecret(secret);
+  state.me = state.burner.publicKey();
+  toast("Setting up your test wallet on testnet…", 30000);
+  try {
+    await chain.fund(state.me);
+    if (ASSET && !(await token.hasTrust(state.me))) await chain.trust(signer, ASSET);
+    if (faucet && (await token.balance(state.me)) === 0n) await faucet.claim(signer);
+    toast("Test wallet ready with $100 test dollars. Pick a flight that's on sale.");
+  } catch (e) {
+    toast(`Test wallet setup failed: ${e.message}`, 9000);
+  }
   await refresh();
 });
 
